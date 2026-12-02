@@ -31,6 +31,19 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, ".next/routes-manife
 
 const flags = manifest.caseSensitive ? "" : "i";
 
+// ─── Cloudflare Free-plan limits ────────────────────────────────────────────
+// Past a limit the deploy fails (the live site keeps its previous version), so
+// fail the build first with a message that says why, and warn from 90% so
+// there is time to act. Warnings print at the end of this script and, on
+// GitHub Actions, show as an annotation on the deploy run's summary page.
+const WARN_AT = 0.9;
+const limitWarnings: string[] = [];
+function checkLimit(what: string, count: number, max: number, remedy: string): void {
+  const usage = `${what}: ${count.toLocaleString("en")} of Cloudflare's ${max.toLocaleString("en")}`;
+  if (count > max) throw new Error(`${usage}. ${remedy}`);
+  if (count >= max * WARN_AT) limitWarnings.push(`${usage} (${Math.floor((count / max) * 100)}%). ${remedy}`);
+}
+
 /** Param names in capture-group order, as path-to-regexp numbers them. */
 function keysOf(source: string): string[] {
   const keys: { name: string | number }[] = [];
@@ -206,9 +219,7 @@ for (const f of files) {
 // Vercel sends the manifest with an explicit charset.
 addRule("/manifest.webmanifest", [{ key: "Content-Type", value: "application/manifest+json; charset=utf-8" }]);
 
-if (ruleCount > MAX_RULES) {
-  throw new Error(`_headers has ${ruleCount} rules; Cloudflare allows ${MAX_RULES}`);
-}
+checkLimit("_headers rules", ruleCount, MAX_RULES, "Merge rules in next.config.ts headers() or in this script.");
 fs.writeFileSync(path.join(outDir, "_headers"), lines.join("\n"));
 
 // ─── out/_redirects: /page/ → /page as a permanent 308 ──────────────────────
@@ -224,9 +235,12 @@ const pages = files
   // preview tokens, which must not be listed anywhere.
   .filter((p) => !/^\/(en|hr)\/draft\//.test(p))
   .sort();
-if (pages.length > MAX_STATIC_REDIRECTS) {
-  throw new Error(`${pages.length} trailing-slash redirects; Cloudflare allows ${MAX_STATIC_REDIRECTS}`);
-}
+checkLimit(
+  "_redirects trailing-slash rules",
+  pages.length,
+  MAX_STATIC_REDIRECTS,
+  "Trim the list: pages left out get Cloudflare's own 307 for /page/ instead of a 308.",
+);
 fs.writeFileSync(
   path.join(outDir, "_redirects"),
   [
@@ -236,10 +250,34 @@ fs.writeFileSync(
   ].join("\n"),
 );
 
+// ─── Files per deploy ───────────────────────────────────────────────────────
+// Workers Free allows 20,000 static asset files per Worker version (Paid:
+// 100,000). Each pipeline image is ~16 files (the source plus 5 widths ×
+// avif/webp/jpg), so this is the Free limit the site grows into first.
+// Wrangler leaves _headers, _redirects and .assetsignore out of the upload and
+// so does this count (it ignores .assetsignore patterns, so it can only
+// over-count).
+const MAX_ASSET_FILES = 20_000;
+const NOT_UPLOADED = new Set(["/_headers", "/_redirects", "/.assetsignore"]);
+const assetFileCount = walk(outDir).filter((f) => !NOT_UPLOADED.has(f)).length;
+checkLimit(
+  "Static asset files in out/",
+  assetFileCount,
+  MAX_ASSET_FILES,
+  "Options: stop generating the .jpg _opt variants (~1/3 of all _opt files), " +
+    "leave unreferenced source images out of the upload, or move to Workers Paid " +
+    "($5/mo, 100,000 files). See dev-quickstart.md → Cloudflare → Free-plan limits.",
+);
+
 console.log(
   `routing: ${redirects.length} redirects + ${headerRules.length} header rules → worker/generated/routes.json; ` +
-    `${ruleCount} rules → out/_headers; ${pages.length} trailing-slash rules → out/_redirects`,
+    `${ruleCount} rules → out/_headers; ${pages.length} trailing-slash rules → out/_redirects; ` +
+    `${assetFileCount.toLocaleString("en")} of ${MAX_ASSET_FILES.toLocaleString("en")} asset files`,
 );
 if (notFoundPages.length > 0) {
   console.log(`routing: removed ${notFoundPages.length} notFound() page(s) so they 404: ${notFoundPages.join(", ")}`);
+}
+for (const warning of limitWarnings) {
+  console.warn(`routing: WARNING ${warning}`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Cloudflare Free-plan limit::${warning}`);
 }
