@@ -84,8 +84,11 @@ impressions; the property and device totals below are complete for the period.
 | T17-EN-HANOI-TITLE | 2026-10-07 | 2026-10-07 | `/en/make-and-solve-tower-of-hanoi` | Title "… Solution & Minimum Moves" → "… Solution & Play Online" (the article embeds a playable puzzle); description adds "Play it online with 3 to 6 disks" and keeps the minimum-moves formula | Live | Not taken | 50 → 22 clicks, 15,807 → 8,181 impressions, CTR 0.32% → 0.27%, position 4.24 → 4.13; peers −2%. Impressions halved at unchanged positions. Daily chart (5 Nov): decline began before the change, but a second step followed it, and the play queries never improved. **Revert (T17-R)** |
 | T18-EN-BOAT-DESC | 2026-10-07 | 2026-10-07 | `/en/how-to-make-origami-boat` | Replace the pre-migration description with "Make a paper boat that really floats from one A4 sheet: easy step-by-step diagrams for kids, no glue or scissors, plus a decorative origami sailboat." Title unchanged | Live | Not taken | 733 → 660 clicks, 43,701 → 47,824 impressions, CTR 1.68% → 1.38%, position 1.91 → 1.95. Untouched EN origami pages fell more (CTR −30%); HR control rose. **Keep**, no evidence the description hurt |
 | T17-R-EN-HANOI-REVERT | 2026-11-05 | — | `/en/make-and-solve-tower-of-hanoi` | Restore the pre-T17 title "Tower of Hanoi Pattern: Rules, Solution & Minimum Moves" and description exactly (file identical to `a7799b3^`) | Ready for review | — | — |
+| T19-CLOCK-PRINTABLE | 2026-11-05 | — | `/hr/kako-napraviti-sat-od-kartona-pomocu-njega-uciti-na-sat`, `/en/make-cardboard-clock-learn-tell-time`, both clock tools | New 3-page printable (`clock-face`: cut-out face + hands, reading guide, practice sheet) with a download card in both articles and on both clock tool pages; HR safety note fixed (drawing pins → split pin) | Ready for review | — | — |
 | T20-XMAS-SOFT-LAUNCH | 2026-11-09 | — | New: `/en/stem-advent-calendar`, `/hr/adventski-kalendar`, `/en/how-to-make-fake-snow`, `/hr/kako-napraviti-umjetni-snijeg`. Extended (EN+HR): catapult, sugar crystals, balloons, origami house, heat conduction, coloured rice; calendar link line on reindeer, pinecone tree, toilet roll tree | Soft launch of the STEM Advent Calendar hub with the seasonal banner OFF. Six posts that already rank (catapult is the top image-search page) gain a `Christmas extension` H2 section + calendar link. Snowflakes, snow globe, salt dough and Santa join as published; banner + newsletter reveal planned ~23 Nov. Judge the extended posts against last December and Christmas peers, not against November | Ready for review | — | — |
+| T21-TOOLS-HUB-COPY | 2026-11-11 | — | `/en/tools`, `/hr/alati`, `/hr/alati/vizualizator-mnozenja` | Hub meta descriptions rewritten in both languages (em dash removed; now name multiplication, Morse code and planets). HR multiplication tool title "Vizualizator množenja" → "Tablica množenja: vizualizator i vježba" and description now leads with "tablica množenja" (slug unchanged). Card-only: short `cardTitle` for Tower of Hanoi and birthday in pi (page titles unchanged), "Create & explore" group blurb no longer mentions colour mixing | Ready for review | — | — |
 | T22-MULTIPLICATION-PRINTABLE | 2026-11-17 | — | `/en/how-to-learn-multiplication-tables`, `/hr/kako-nauciti-tablicu-mnozenja`, both multiplication tool pages, printables hub | New 4-page printable (`multiplication-practice`: blank times table, see/flip/break-apart dot rows, the 15 target facts with a "my routes" tracker, mixed practice with answers) with a download card in both articles and on both tool pages; listed on the hub under Math. Same pattern as T19. Judge on GA4 `resource_download` for `multiplication-practice` first (split by `data-analytics-source`), search second; HR demand is curriculum-driven, so compare against HR Matematika peers. Baseline: pull the four pages from the next GSC export | Ready for review | — | — |
+| T23-REINDEER-COVER | 2026-12-06 | — | `/en/make-christmas-reindeer-decoration`, `/hr/kako-napraviti-bozicnog-soba` | New shared 16:9 cover `make-christmas-reindeer-decoration-cover.jpg` (realistic AI image of the actual craft, 1672x941) replaces the 2019 clipart collage as hero/og:image, a Discover bet after the salt dough and snow globe Discover hits. The old covers keep their files, URLs and `_opt` hashes and stay on the page as an inline Figure after the steps (alt starts with the old heroAlt), so their image-search ranking is not reset. Also: new "engineering inside your reindeer" section (triangle + balance, thread test), crooked-ornament FAQ, KeyTakeaways bullet, new closing links (salt dough, pinecone, snow globe), cartoon Rudolph alt corrected, HR step 5 duplicate removed, dateModified 2026-12-06. Judge on Discover impressions for both URLs first; image search second: clicks to both pages must not fall vs last December and HR Christmas peers | Ready for review | — | — |
 
 ### T11 baseline: English developmental leaps
 
@@ -299,6 +302,26 @@ Peer groups: EN Psychology excluding leaps, gifted and the new fears article (41
   review, get a page-filtered daily chart.
 - T14-HR-BOAT is still uncommitted (5 Nov).
 
+### T19 baseline: clock pages, 8 Oct–3 Nov 2026
+
+Clicks / impressions / CTR / position from the 5 November export (the CSVs are
+deleted once logged, so this is the only copy). The aim is engagement first
+(downloads of `clock-face` in GA4, split by `data-analytics-source`), search
+second.
+
+| Page | Before |
+| --- | --- |
+| `/hr/kako-napraviti-sat-od-kartona-pomocu-njega-uciti-na-sat` | 191 / 5,245 / 3.64% / 2.92 |
+| `/hr/alati/uci-citati-sat` | 34 / 643 / 5.29% / 6.23 |
+| `/en/make-cardboard-clock-learn-tell-time` | 10 / 957 / 1.04% / 7.34 |
+| `/en/tools/learn-to-tell-time` | 0 / 5 / 0% / 13.8 |
+
+Queries to watch: `kako napraviti sat od kartona` 477 at 1.3 (29 clicks), `sat od
+kartona` 321 at 1.1, `sat od kartona za skolu` 302 at 3.9, `kako napraviti sat od
+kartona za skolu` 169 at 1.4, `sat crtež` 66 at 6.2 (0 clicks), `kako napraviti
+kazaljke za sat od kartona` 25 at 2.1. HR demand is curriculum-driven, so judge
+against HR Matematika peers, not the October surge.
+
 ### T17 follow-up: Hanoi daily chart (5 Nov)
 
 Page-filtered export, last 3 months (4 Aug–3 Nov). Weekday averages, because
@@ -334,7 +357,7 @@ title also coincided with the August climb from position ~10 to ~4.
 
 | Candidate | Evidence | Idea |
 | --- | --- | --- |
-| Printable clock face (HR + EN) | HR clock 31 → 191 clicks on school-intent queries (`za školu`, `sat crtež`, `kako napraviti kazaljke`); neither clock article has a printable | Printable clock dial and hands PDF, linked from both clock articles and the printables hub. Curriculum demand is now |
+| Printable clock face (HR + EN) | HR clock 31 → 191 clicks on school-intent queries (`za školu`, `sat crtež`, `kako napraviti kazaljke`); neither clock article has a printable | Prepared as T19 (5 Nov) |
 | Christmas collection timing | HR Christmas pages already ramping in October; the back-to-school lesson says 6–8 weeks before peak | Publish the advent/Christmas pages in the first half of November |
 
 ## Review template
