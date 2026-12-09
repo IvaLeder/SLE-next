@@ -27,6 +27,8 @@ tags:
   title="Kako napraviti i riješiti Hanoi toranj (Brahma Toranj ili Lucasov Toranj)"
 />
 
+<ActivityInfo age="5+" time="30 min" difficulty="Lako" mess="Malen" supervision="yes" />
+
 <Callout type="tip" title="🎮 Zaigrajte dok čitate">Niže u članku naći ćete digitalni Hanojski toranj koji možete odmah probati. Želite cijelu stranicu? Otvorite [alat Hanojski toranj](/hr/alati/hanojski-toranj).</Callout>
 
 ## Pravila Hanojskog tornja u 30 sekundi
@@ -55,7 +57,7 @@ Ovu (ne tako) jednostavnu matematičku mozgalicu najčešće susrećemo u sljede
 
 Svi diskovi se nalaze na štapu A poredani po veličini od najvećeg (nad dnu) do najmanjeg diska (na vrhu). **Cilj** je prebaciti sve diskove sa štapa A na štap C uz nekoliko pravila.
 
-<Figure src="/images/posts/Hanoi-Toranj-Brahma-Toranj-ili-Lukasov-toranj.jpg" alt="Hanoi Toranj (Brahma Toranj ili Lukasov toranj">
+<Figure src="/images/posts/Hanoi-Toranj-Brahma-Toranj-ili-Lukasov-toranj.jpg" alt="Slagalica Hanojski toranj sa slogom diskova različitih veličina na tri šipke">
   Cilj Hanoi Tornja mozgalice je prebaciti sve diskove sa startne točke na završnu, držeći se određenih pravila.
 </Figure>
 
@@ -71,7 +73,7 @@ U igri može biti diskova koliko god želimo. Sa svakim novim diskom, igra posta
 
 Da li ste već pokušali riješiti zagonetku Hanoi Tornja i bilo je jednostavno? Probajte riješiti toranj s tri diska u 7 poteza. A s četiri diska u (minimalno) 15 poteza? Ovo je bilo malo kompliciranije? Ako probate s pet diskova, trebat će vam minimalno 31 potez da riješite zagonetku! Da li je to bilo jednostavno?
 
-Sa svakim novim diskom koji koristimo u zagonetki broj minimalno potrebnih poteza je duplo veći plus 1. Formula za izračunavanje je **2\*\***n\*\* **\- 1** pri čemu je **n** = broj diskova koji koristimo.
+Sa svakim novim diskom koji koristimo u zagonetki broj minimalno potrebnih poteza je duplo veći plus 1. Formula za izračunavanje je **2^n − 1** pri čemu je **n** = broj diskova koji koristimo.
 
 Na primjer:
 
@@ -82,13 +84,22 @@ Na primjer:
 **5 Diska**: 2^5 - 1 = 32 - 1 = 31 potez
 ...
 
-Sjećate se svećenika s početka priče i kraja svijeta? Oni slažu 64 diska. Da bi složili zagonetku, potrebno je napraviti 264 \- 1 poteza ili **18446744073709551615** poteza!!! Znate li pročitati ovaj broj? Ako svećenicima treba 1 sekunda za jedan potez, trebat će im oko **585 milijardi godina** da riješe zagonetku, što je 42 puta duže od dosadašnje procjene postojanja svemira. Znači, imamo još vremena prije kraja svijeta.
+Sjećate se svećenika s početka priče i kraja svijeta? Oni slažu 64 diska. Da bi složili zagonetku, potrebno je napraviti 2^64 − 1 poteza ili **18446744073709551615** poteza!!! Znate li pročitati ovaj broj? Ako svećenicima treba 1 sekunda za jedan potez, trebat će im oko **585 milijardi godina** da riješe zagonetku, što je 42 puta duže od dosadašnje procjene postojanja svemira. Znači, imamo još vremena prije kraja svijeta.
 
 Sada ćete naučiti kako napraviti svoj jednostavni Hanoi toranj, a za **algoritam rješavanja** ćete morati doći na kraj članka. Prvo pokušajte sami, ljepota mozgalica je u… mozganju!
 
+<Prediction question="Rješavanje tornja s 3 diska traži 7 poteza. Koliko je najmanje poteza potrebno za 4 diska?">
+<PredictionOption>8</PredictionOption>
+<PredictionOption>14</PredictionOption>
+<PredictionOption correct="true">15</PredictionOption>
+<PredictionResult>
+**15 poteza.** Svaki dodatni disk otprilike **udvostruči** posao: minimum slijedi formulu **2ⁿ − 1**, pa za 4 diska treba 2⁴ − 1 = 16 − 1 = 15. Da premjestite 4 diska, prvo maknete gornja 3 u stranu (7 poteza), premjestite najveći disk (1 potez), pa vratite 3 natrag na vrh (još 7): 7 + 1 + 7 = 15. Baš to udvostručenje razlog je zašto bi 64 diska trajala dulje od starosti svemira.
+</PredictionResult>
+</Prediction>
+
 ## Potrebni materijali za Hanoi Toranj
 
-<Figure src="/images/posts/Potrebni-materijali-za-napraviti-Hanoi-Toranj.jpg" alt="Potrebni materijali za napraviti Hanoi Toranj">
+<Figure src="/images/posts/Potrebni-materijali-za-napraviti-Hanoi-Toranj.jpg" alt="Materijali za Hanojski toranj: karton, škare i šipke za stupove">
   Za kućni Hanoi toranj dovoljni su karton, škare i nešto za štapiće.
 </Figure>
 
@@ -123,7 +134,7 @@ Postoje dva algoritma, a koji ćemo koristiti ovisi o tome radimo li s parnim il
 
 Štapiće ili polja ćemo označiti s **A (start)**, **B (srednje polje)** i **C (cilj)**.
 
-<Figure src="/images/posts/Primjer-Hanoi-tornja-s-3-diska.jpg" alt="Primjer Hanoi tornja s 3 diska">
+<Figure src="/images/posts/Primjer-Hanoi-tornja-s-3-diska.jpg" alt="Hanojski toranj s tri diska tijekom rješavanja">
   Toranj s tri diska savršena je veličina za učenje algoritma rješavanja.
 </Figure>
 
@@ -193,6 +204,31 @@ Ako izgubite redoslijed, nemojte počinjati ispočetka. Pogledajte gdje je najma
 1. Matematičke vještine, algoritamski način razmišljanja i pristup rješavanju problema na najefikasniji način.
 2. Znanja iz tehnologije. Svi računalni programi se zasnivaju na algoritmima.
 3. Logičke vještine.
+
+<KeyTakeaways>
+- **Hanojski toranj** klasična je mozgalica: premjestite hrpu diskova s prvog na treći štap, jedan po jedan disk, nikad ne stavljajući veći disk na manji.
+- Osmislio ju je **Eduard Lucas 1883.** godine, a dolazi umotana u legendu o svećenicima koji premještaju 64 zlatna diska.
+- Najmanji broj poteza je **2ⁿ − 1** (3 diska = 7, 4 = 15, 5 = 31), pa svaki dodatni disk otprilike **udvostruči** težinu.
+- Postoji jednostavan ponavljajući **algoritam** za rješavanje - odličan prvi susret s rekurzivnim razmišljanjem korak po korak koje se koristi u programiranju.
+- Možete ga napraviti od **kartonskih ili stiropornih** diskova, a težinu prilagodite samo mijenjanjem broja diskova, pa je prikladan za svaku dob.
+</KeyTakeaways>
+
+## Hanoi toranj - često postavljena pitanja
+
+<FAQ>
+<Question question="Koji je najmanji broj poteza u Hanoi tornju?">
+Minimum je **2ⁿ − 1** poteza, gdje je n broj diskova: 3 diska traže 7 poteza, 4 diska 15, 5 diskova 31, 6 diskova 63, a 7 diskova 127. Svaki dodatni disk otprilike udvostruči broj potrebnih poteza.
+</Question>
+<Question question="Kako premjestiti sve diskove na treći štap?">
+Uvijek stavljajte manji disk na veći i slijedite izmjenični obrazac: s **neparnim** brojem diskova prvi potez napravite prema ciljnom štapu; s **parnim** brojem prvi potez napravite prema pomoćnom štapu. Zatim najmanji disk stalno pomičite u istom smjeru i između toga radite jedini drugi dozvoljeni potez - cijeli je algoritam objašnjen korak po korak iznad.
+</Question>
+<Question question="Zašto se zove Hanoi toranj?">
+Njegov izumitelj, francuski matematičar Eduard Lucas, objavio je mozgalicu 1883. zajedno s legendom o hramu u kojem svećenici premještaju 64 zlatna diska; toranj iz legende navodno stoji u Hanoiju u Vijetnamu. Mozgalica je poznata i kao **Lucasov toranj** (po izumitelju) i **Brahma toranj**.
+</Question>
+<Question question="Je li Hanoi toranj dobar za djecu?">
+Da - funkcionira od predškolske dobi naviše jer se težina prilagođava brojem diskova: počnite s 3 diska (7 poteza) za mlađu djecu i dodajte diskove kako napreduju. Vježba planiranje, strpljenje i isto rekurzivno razmišljanje koje se koristi u programiranju.
+</Question>
+</FAQ>
 
 Nadamo se da ste uživali u ovoj odličnoj mozgalici. Ako vas zanimaju i druge aktivnosti za vježbanje matematičkih i logičkih vještina, ili aktivnosti s brojevima, svakako pogledajte ove aktivnosti:
 
