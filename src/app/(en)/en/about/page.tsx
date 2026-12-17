@@ -5,7 +5,7 @@ import Link from "@/components/Link";
 import Image from "next/image";
 import { Metadata } from "next";
 import { authors, authorSlug } from "@/lib/authors";
-import { generateAuthorsJsonLd } from "@/lib/metadata";
+import { generateAboutJsonLd } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "About | STEM Little Explorers",
@@ -23,9 +23,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {generateAuthorsJsonLd("en").map((data, i) => (
-        <JsonLd key={i} data={data} />
-      ))}
+      <JsonLd data={generateAboutJsonLd("en")} />
       <Header lang="en" switchUrl="/hr/about" />
       <main id="main-content" className="max-w-3xl mx-auto px-4 py-12">
         {/* Intro */}

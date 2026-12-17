@@ -25,6 +25,7 @@ import {
 import ToolFrame from "@/components/tools/ToolFrame";
 import ToolPageAnalytics from "@/components/tools/ToolPageAnalytics";
 import { ToolRecommendations } from "@/components/tools/ToolDiscovery";
+import { organizationRef } from "@/lib/schema-entities";
 import ToolGuide from "@/components/tools/ToolGuide";
 import JsonLd from "@/components/JsonLd";
 import { getSpinActivities } from "@/lib/spin-activities";
@@ -93,11 +94,8 @@ export default function ToolPage({ lang, tool }: { lang: Lang; tool: Tool }) {
           priceCurrency: "EUR",
           availability: "https://schema.org/InStock",
         },
-        author: {
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
+        // Same brand entity (@id) as articles and the homepage.
+        author: organizationRef(),
       },
       {
         "@type": "BreadcrumbList",

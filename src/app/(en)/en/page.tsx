@@ -40,7 +40,7 @@ export default function EnglishHomePage() {
   return (
     <>
       <JsonLd data={generateWebsiteJsonLd("en")} />
-      <JsonLd data={generateOrganizationJsonLd()} />
+      <JsonLd data={generateOrganizationJsonLd("en")} />
       {/* In-feed ad card in the post grid needs the AdSense library. */}
       <AdSenseScript />
       <Header lang="en" />

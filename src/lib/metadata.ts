@@ -1,6 +1,16 @@
 import { Post, getTranslatedPostBySlug } from "./posts";
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { getAuthor, type AuthorInfo } from "./authors";
+import {
+  ORGANIZATION_ID,
+  authorPageUrl,
+  organizationNode,
+  organizationRef,
+  personNode,
+  personRef,
+  siteEntities,
+} from "./schema-entities";
 
 const BASE_URL = siteConfig.url;
 
@@ -118,36 +128,38 @@ export function generateJsonLd(post: Post, lang: "en" | "hr") {
 
   const description = makeDescription(post);
 
-  return {
-    "@context": "https://schema.org",
+  // validate-posts guarantees a known author; the site owner is the fallback.
+  const author = getAuthor(post.author) ?? getAuthor(siteConfig.author.name);
+
+  const article = {
     // BlogPosting is a subtype of Article specifically for blog content —
     // Google treats it identically but the narrower type helps the knowledge graph.
     "@type": "BlogPosting",
+    "@id": `${fullUrl}#article`,
     headline: post.title,
     description,
     ...(imageUrl && { image: [imageUrl] }),
-    author: {
-      "@type": "Person",
-      name: post.author ?? siteConfig.author.name,
-      url: `${BASE_URL}/${lang}/about`,
-    },
+    // Author and publisher are references to the site-wide entities below
+    // (same @id on every page), so every article adds up to one author and
+    // one brand. author.url is the author's profile page, per Google's
+    // author-markup best practices.
+    author: author ? personRef(author, lang) : organizationRef(),
     datePublished: post.date,
     // dateModified surfaces the "Updated" label in Google SERPs. Falls back
     // to publish date when the post hasn't been edited — same as before.
     dateModified: post.dateModified ?? post.date,
     mainEntityOfPage: fullUrl,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: BASE_URL,
-      logo: {
-        "@type": "ImageObject",
-        // Must be a public, stable URL — the app-router icon route is served
-        // at a hashed path (`/icon-xxxx.png`), so bare `/icon` 404s.
-        url: `${BASE_URL}/images/icon-512.png`,
-      },
-    },
+    publisher: organizationRef(),
     inLanguage: lang,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      article,
+      organizationNode(lang),
+      ...(author ? [personNode(author, lang)] : []),
+    ],
   };
 }
 
@@ -212,6 +224,7 @@ export function generateWebsiteJsonLd(lang: "en" | "hr") {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${BASE_URL}/${lang}#website`,
     name: siteConfig.name,
     url: `${BASE_URL}/${lang}`,
     inLanguage: lang,
@@ -219,52 +232,64 @@ export function generateWebsiteJsonLd(lang: "en" | "hr") {
       lang === "hr"
         ? "Praktični STEM pokusi, vodiči za razvoj djeteta i savjeti iz psihologije za znatiželjnu djecu te njihove roditelje i odgojitelje."
         : siteConfig.description,
+    publisher: organizationRef(),
   };
 }
 
 // ---------------------------------------------------------------------------
-// Person JSON-LD — one entry per author bio on /about. Establishes authorship
-// signals beyond what BlogPosting carries inline, and links the person to the
-// publishing organisation. Render on /about (both languages).
+// Organization JSON-LD — the brand entity (logo, social `sameAs`, founders)
+// plus both authors, on the homepage. The same nodes (same @ids, built in
+// schema-entities.ts) also ride along on every article, so Google can tie
+// brand, people and articles together.
 // ---------------------------------------------------------------------------
-import { authors } from "./authors";
-
-export function generateAuthorsJsonLd(lang: "en" | "hr") {
-  return Object.values(authors).map((a) => ({
+export function generateOrganizationJsonLd(lang: "en" | "hr") {
+  return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: a.name,
-    url: `${BASE_URL}/${lang}/about#${a.name.toLowerCase().replace(/\s+/g, "-")}`,
-    jobTitle: lang === "hr" ? a.roleHr : a.role,
-    description: lang === "hr" ? a.bioHr : a.bio,
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: BASE_URL,
-    },
-  }));
+    "@graph": siteEntities(lang),
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Organization JSON-LD — establishes the brand entity for Google's knowledge
-// graph. Render on the homepage. `sameAs` lists every live social profile so
-// Google can unify the brand with its off-site presence.
+// About page JSON-LD — an AboutPage whose subject is the organisation, with
+// the organisation and every author in the same graph.
 // ---------------------------------------------------------------------------
-export function generateOrganizationJsonLd() {
-  // Filter out placeholder URLs (still set to "#" in site.ts) so we don't ship
-  // dead sameAs links — Google would treat those as broken brand signals.
-  const sameAs = (Object.values(siteConfig.social) as string[]).filter(
-    (url) => url && url !== "#",
-  );
-
+export function generateAboutJsonLd(lang: "en" | "hr") {
+  const url = `${BASE_URL}/${lang}/about`;
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: BASE_URL,
-    // Stable public URL — bare `/icon` 404s (app-router icons get hashed paths).
-    logo: `${BASE_URL}/images/icon-512.png`,
-    description: siteConfig.description,
-    ...(sameAs.length > 0 && { sameAs }),
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: lang === "hr" ? "O nama" : "About us",
+        inLanguage: lang,
+        about: { "@id": ORGANIZATION_ID },
+        mainEntity: { "@id": ORGANIZATION_ID },
+      },
+      ...siteEntities(lang),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Author page JSON-LD — Google's ProfilePage type with the full Person as its
+// mainEntity. The author page is the `url` every byline points at.
+// ---------------------------------------------------------------------------
+export function generateAuthorProfileJsonLd(author: AuthorInfo, lang: "en" | "hr") {
+  const url = authorPageUrl(author.name, lang);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profilepage`,
+        url,
+        name: author.name,
+        inLanguage: lang,
+        mainEntity: personNode(author, lang),
+      },
+      organizationNode(lang),
+    ],
   };
 }

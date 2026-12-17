@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PostCard from "@/components/PostCard";
+import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import { getPostsByAuthor } from "@/lib/posts";
-import { getAuthorBySlug, getAllAuthorSlugs, authorSlug } from "@/lib/authors";
+import { getAuthorBySlug, getAllAuthorSlugs } from "@/lib/authors";
+import { generateAuthorProfileJsonLd } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,34 +42,31 @@ export default async function AuthorPage({ params }: Props) {
   const posts = getPostsByAuthor("en", author.name);
   const initial = author.name.charAt(0).toUpperCase();
 
-  // Per-author Person JSON-LD — establishes the author entity for Google E-E-A-T.
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: author.name,
-    url: `${siteConfig.url}/en/author/${authorSlug(author.name)}`,
-    jobTitle: author.role,
-    description: author.bio,
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-  };
-
   return (
     <>
-      <JsonLd data={personJsonLd} />
+      {/* ProfilePage + Person (+ the brand): the page every byline links to. */}
+      <JsonLd data={generateAuthorProfileJsonLd(author, "en")} />
       <Header lang="en" switchUrl={`/hr/author/${slug}`} />
       <main id="main-content" className="max-w-4xl mx-auto px-4 py-10">
         {/* Author hero — avatar + name + role + bio */}
         <header className="mb-10 flex flex-col sm:flex-row gap-6 items-start">
-          <div
-            className="flex-shrink-0 w-20 h-20 rounded-full bg-brand-tint flex items-center justify-center text-brand font-bold text-3xl select-none"
-            aria-hidden="true"
-          >
-            {initial}
-          </div>
+          {author.avatar ? (
+            <Image
+              src={author.avatar}
+              alt={author.name}
+              width={80}
+              height={80}
+              priority
+              className="h-20 w-20 flex-shrink-0 rounded-full object-cover ring-2 ring-brand-soft"
+            />
+          ) : (
+            <div
+              className="flex-shrink-0 w-20 h-20 rounded-full bg-brand-tint flex items-center justify-center text-brand font-bold text-3xl select-none"
+              aria-hidden="true"
+            >
+              {initial}
+            </div>
+          )}
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand font-sans mb-1">
               Author

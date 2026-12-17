@@ -35,7 +35,7 @@ export default function CroatianHomePage() {
   return (
     <>
       <JsonLd data={generateWebsiteJsonLd("hr")} />
-      <JsonLd data={generateOrganizationJsonLd()} />
+      <JsonLd data={generateOrganizationJsonLd("hr")} />
       {/* In-feed ad card in the post grid needs the AdSense library. */}
       <AdSenseScript />
       <Header lang="hr" />

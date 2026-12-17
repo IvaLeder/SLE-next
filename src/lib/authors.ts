@@ -5,6 +5,12 @@ export type AuthorInfo = {
   bio: string;
   bioHr: string;
   avatar?: string;
+  /**
+   * The author's own profiles elsewhere (LinkedIn, a university or clinic
+   * page, a professional register). Emitted as Person `sameAs` so Google can
+   * connect the byline to the real person. Leave out rather than guess.
+   */
+  sameAs?: string[];
 };
 
 /**
