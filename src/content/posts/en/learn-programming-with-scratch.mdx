@@ -6,14 +6,14 @@ lang: en
 subtitle: >-
   Programming is one of the most popular and useful skills these days. But let’s
   say it’s not one of the easiest skills to master. But learning to program
-  doesn’t have to be tedious and it can be really fun! Meet the Scratch -
+  doesn’t have to be tedious and it can be really fun! Meet Scratch, a
   programming language that children and beginners will love. Scratch will help
   you learn to program and create awesome things really fast.
 description: >-
-  Scratch is one of the best programming languages for Kids and Beginners. Learn
+  Scratch is one of the best programming languages for kids and beginners. Learn
   the programming logic that will help you improve coding skills
 date: '2020-03-18'
-dateModified: "2026-07-19"
+dateModified: "2026-12-17"
 author: Iva Leder
 coverImage: /images/posts/Learn-to-Program-with-Scratch-Cover-Image.jpg
 heroAlt: "Learning to program with Scratch"
@@ -32,7 +32,7 @@ Worth settling before you start, because it decides whether this goes well or en
 
 **Scratch is designed for roughly ages 8 to 16**, and the sweet spot is around 8-12. Children need to read the blocks and hold a plan in their head, so that's what sets the floor - not the mouse skills.
 
-**If your child is 5 to 7, use [ScratchJr](https://www.scratchjr.org/) instead.** It's a free app for iPad and Android from the same people, built for exactly that age: the blocks are pictures instead of words, so no reading is required, and there's no wrong way to fail. Children who start there move over to full Scratch around 7 or 8 without any trouble.
+**If your child is 5 to 7, use [ScratchJr](https://www.scratchjr.org/) instead.** It's a free app for iPad and Android from the same people, built for exactly that age: the blocks are pictures instead of words, so no reading is required, and there's no wrong way to play. Children who start there move over to full Scratch around 7 or 8 without any trouble.
 
 Two notes for educators and parents worried about typing: children don't need to type code - Scratch is drag and drop, and the only typing is naming things and writing what a character says. And you don't need to know programming yourself to sit alongside them. The blocks explain themselves, and being confused together is a perfectly good way to learn.
 
@@ -41,7 +41,7 @@ Two notes for educators and parents worried about typing: children don't need to
 title="Learn to Program with Scratch -Part 1- Starting with Scratch"
 />
 
-To start, all you need is a device with a web browser and an internet connection, plus some motivation. A desktop computer or laptop is the most comfortable way to work, but Scratch also runs in a tablet browser, and there is a free offline app if your internet is unreliable. We will go on the page [www.scratch.mit.edu](https://scratch.mit.edu/?utm_source=stemlittleexplorers) and register. Registration allows us to save our work, edit it later and share it with our friends so it’s highly recommended. Click on **Join Scratch** to begin. 
+To start, all you need is a device with a web browser and an internet connection, plus some motivation. A desktop computer or laptop is the most comfortable way to work, but Scratch also runs in a tablet browser, and there is a free offline app if your internet is unreliable. We will go on the page [www.scratch.mit.edu](https://scratch.mit.edu/?utm_source=stemlittleexplorers) and register. Registration allows us to save our work, edit it later and share it with our friends so it’s highly recommended. Click on **Join Scratch** to begin. For younger children, a parent should create the account: Scratch asks younger users for a parent's or guardian's email. 
 
 <Figure src="/images/posts/Learn-to-Program-with-Scratch-Log-into-the-Scratch.jpg" alt="The Scratch website sign-in screen">
   Register at scratch.mit.edu to save and share your projects.
@@ -90,7 +90,7 @@ There are three main categories: a) **Code** b) **Costumes/Backdrops** and c) **
 
 ### 3) Programming area
 
-Empty space on the right part of the editor is where you write code. Programming in Scratch is based on the **drag and drop** principle, you will drag commands from the Code tab and drop them here. Commands can be combined in different ways, but like puzzle blocks, not all commands can be used together. Thankfully, there are helpful visual cues to guide us. Experiment with different commands to see for yourself, it is really fun!
+The empty space in the middle of the editor is where you write code. Programming in Scratch is based on the **drag and drop** principle, you will drag commands from the Code tab and drop them here. Commands can be combined in different ways, but like puzzle blocks, not all commands can be used together. Thankfully, there are helpful visual cues to guide us. Experiment with different commands to see for yourself, it is really fun!
 
 ## Part 2: Variables and Loops
 
@@ -114,11 +114,13 @@ Our seller starts attracting his customers by yelling: “Fresh apples, only 10 
 
 When we want to **repeat something a certain number of times**, we use loops. We use them all the time, in programming, as well as in everyday life!
 
-Loops consist of three main parts:
+Scratch has three kinds of loop: one repeats something a set number of times, one repeats until a condition is true, and one runs forever, until you click the red stop button. Almost every Scratch game uses a forever loop.
+
+When a loop is driven by a variable, like in the example below, it has three main parts:
 
 1. **Initialization** \- starting the value of our variable.
 2. **Condition** \- specifies how long the loop will run.
-3. **Update** \- we must modify the variable’s value so that the loop will eventually break, otherwise, we will produce a dreaded **infinite loop**.
+3. **Update** \- we must modify the variable’s value so that the loop will eventually break, otherwise, we will produce a dreaded **infinite loop**. That's a bug when it happens by accident; a forever loop, on the other hand, is meant to run endlessly.
 
 <Figure src="/images/posts/A-simple-Loop-made-in-Scratch.jpg" alt="A simple repeat loop built from colorful Scratch blocks">
   A simple loop in Scratch: initialization, condition and update.
@@ -135,7 +137,7 @@ Without the **update** step, the condition never becomes false, so the loop repe
 </PredictionResult>
 </Prediction>
 
-Let’s see that in action with our apple seller. He came to the grocer’s market with a certain number of apples, say 10. We can use that variable as an initialization value for our loop. His wife told him not to come home until he sells all the apples he brought. Gulp!
+Let’s see that in action with our apple seller. He came to the farmers market with a certain number of apples, say 10. We can use that variable as an initialization value for our loop. His wife told him not to come home until he sells all the apples he brought. Gulp!
 
 So selling all the apples is the condition that will break this loop. He will continue selling apples while he has more than 0 apples. Every time he sells 1 apple, he will go through the whole process, greeting customers, picking apples, packaging and so on. Apple count variable will be updated by -1 in each round and in the end, the condition will no longer be true ( apple count > 0). He can finally go home! In programming that means that the loop is done, stops running, and code outside of the loop can continue.
 
@@ -177,7 +179,7 @@ So how to do that? Well in Scratch we must go to the **My Blocks** category, the
 
 To use a function, we must first define it. Then we can just call it with provided inputs.
 
-Every function must have a **name** and that is the first thing we specify when creating a function. There is a saying that naming stuff is one of the two hardest problems in Computer Science so prepare to think a lot about it. But for now, it’s enough to know that the name is usually in a **verb form** and describes what we want to do with our function, like **orderSandwich** in our case.
+Every function must have a **name** and that is the first thing we specify when creating a function. There is a saying that naming stuff is one of the two hardest problems in Computer Science so prepare to think a lot about it. But for now, it’s enough to know that the name is usually in a **verb form** and describes what we want to do with our function, like **orderSandwich** in our case. (Scratch block names can also have spaces, like "order sandwich"; joined-up names are a habit from text-based languages.)
 
 Next, we want to define how many inputs our function will take and what **type** will they be (**text**, **number** or something else).
 

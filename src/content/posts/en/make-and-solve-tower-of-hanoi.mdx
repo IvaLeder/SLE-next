@@ -14,7 +14,7 @@ description: >-
   Tower of Hanoi rules, the algorithm to solve it, the minimum-moves formula
   (2^n − 1: 7 moves for 3 disks, 31 for 5), and how to make your own puzzle.
 date: '2020-06-25'
-dateModified: "2026-09-02"
+dateModified: "2026-12-17"
 author: Iva Leder
 coverImage: /images/posts/How-to-make-and-solve-the-Tower-of-Hanoi.jpg
 heroAlt: "The Tower of Hanoi puzzle"
@@ -47,9 +47,9 @@ Start with three disks in the playable puzzle below, or [jump to the complete se
 
 This popular puzzle is known by a few different names. Sometimes it’s called **Lucas’ Tower** in honor of its inventor French mathematician Édouard Lucas, who invented it in 1883.
 
-It’s also referred to as the **Tower of Brahma** because some believed that the temple from our legend is located in India and that monks are actually Brahmin priests.
+It’s also referred to as the **Tower of Brahma** because the best-known version of the legend places the temple of the god Brahma in the Indian city of Benares (today's Varanasi), with Brahmin priests moving the disks.
 
-The third and most popular name is the **Tower of Hanoi**. The name refers to a place from the legend, it’s said that the tower is in the capital city of Vietnam, Hanoi.
+The third and most popular name is the **Tower of Hanoi**. That's the name Lucas sold the puzzle under ("La Tour d'Hanoï"), and some later retellings of the legend moved the temple to Hanoi, the capital of Vietnam.
 
 ## How the Tower of Hanoi puzzle works
 
@@ -101,8 +101,8 @@ Now you’ll learn how to make your own simple Hanoi Tower and the algorithm for
 
 ## Materials needed for Hanoi Tower
 
-<Figure src="/images/posts/Materials-Needed-to-make-Tower-of-Hanoi.jpg" alt="Tower of Hanoi materials: cardboard, scissors, and rods for the pegs">
-  A homemade Hanoi Tower needs just cardboard, scissors and something for the rods.
+<Figure src="/images/posts/Materials-Needed-to-make-Tower-of-Hanoi.jpg" alt="Tower of Hanoi materials: styrofoam packaging, a compass, a ruler and a utility knife">
+  A homemade Hanoi Tower needs just styrofoam (or cardboard), a compass, a ruler and something to cut with.
 </Figure>
 
 To make our Tower of Hanoi, we will need Styrofoam or Cardboard, compass and a ruler.
@@ -110,9 +110,13 @@ To make our Tower of Hanoi, we will need Styrofoam or Cardboard, compass and a r
 - **Styrofoam** or **Cardboard**. We will use Styrofoam (Cardboard can be a good replacement too) to make our pieces for Hanoi Tower. You can make as many pieces as you want, just make sure they are in different sizes.
 - **Compass**. We will use a compass to draw circles on our styrofoam or cardboard so we can precisely make shapes that are different in size.
 - **Ruler**. We will use a ruler to measure the different radius of our pieces. Take the ruler and compass, and measure a 1 cm radius. Draw the circle on styrofoam or cardboard. Then measure 2 cm radius and repeat the process. This way we can create as many shapes as we want by increasing the radius by 1 cm.
-- **Scalpel** or **Scissors**. We will use a scalpel or scissors to cut out our shapes. Scalpel will be better if we are using styrofoam and scissors if we are using cardboard.
+- **Utility knife** or **Scissors**. We will use a utility knife (box cutter) or scissors to cut out our shapes. A utility knife works better for styrofoam, and scissors for cardboard.
 - **Markers**. This is a bonus and we will use it to decorate our shapes to make them more interesting and to distinguish them better.
 - **A4** or bigger **paper**. Instead of wooden sticks, we can use plain paper and draw 3 fields. The goal is the same: move all pieces from the first field to the third field.
+
+<Callout type="safety">
+A utility knife is very sharp, so an adult should cut out the circles. Children can draw the circles with the compass (watch the sharp point) and decorate the disks. Younger children can make cardboard disks and cut them with scissors.
+</Callout>
 
 <Materials title="Need supplies?">
 <Material name="Drawing compass" q="drawing compass geometry school" />
@@ -128,7 +132,7 @@ For a step by step video guide on how to make the Tower of Hanoi, check out the 
 We will show you how to make the Hanoi Tower with 5 pieces. But you can easily follow the same steps to create more or fewer pieces for your Hanoi tower.
 
 - Take the **compass** and measure the radius of 5 cm with the help of a ruler. Draw a circle on the **styrofoam** or cardboard.
-- Cut the circle from styrofoam or cardboard using the **scalpel** or **scissors**.
+- Cut the circle from styrofoam or cardboard using the **utility knife** or **scissors**.
 - Now repeat the process but this time measure the radius of 4 cm. Do the same procedure making more circles with 3 cm, 2 cm, and 1 cm radius. This will give you 5 pieces for our Hanoi Tower. If you want more, repeat with circles with a radius of 6+ cm.
 - Use **markers** to color your pieces so they are more recognizable.
 - Put a piece of A4 paper horizontally and divide it into 3 equal columns so we have enough room for our pieces.
@@ -235,7 +239,7 @@ Only ever place a smaller disk on a bigger one, and follow the alternating patte
 Every second move is the **smallest disc**, and it always travels in the same direction, never doubling back: with an odd number of discs it cycles start → goal → middle, with an even number it cycles start → middle → goal. On every move in between there is only **one** legal move that doesn't involve the smallest disc, so you simply play it. Alternating those two steps solves the puzzle in the minimum number of moves.
 </Question>
 <Question question="Why is it called the Tower of Hanoi?">
-Its inventor, French mathematician Édouard Lucas, published the puzzle in 1883 together with a legend about a temple where monks move 64 golden disks; the tower of the legend was said to stand in Hanoi, Vietnam. The puzzle is also known as **Lucas' Tower** (after its inventor) and the **Tower of Brahma**.
+Its inventor, French mathematician Édouard Lucas, published the puzzle in 1883 together with a legend about a temple where monks move 64 golden disks; the best-known version of the legend places that temple in Benares, India, and later retellings moved it to Hanoi, Vietnam. "Tower of Hanoi" ("La Tour d'Hanoï") was the name Lucas sold the puzzle under. The puzzle is also known as **Lucas' Tower** (after its inventor) and the **Tower of Brahma**.
 </Question>
 <Question question="Is the Tower of Hanoi good for kids?">
 Yes  - it works from preschool age upward because difficulty scales with the number of disks: start with 3 disks (7 moves) for young children and add disks as they improve. It trains planning, patience, and the same recursive thinking used in programming.
