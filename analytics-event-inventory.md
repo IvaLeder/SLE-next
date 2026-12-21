@@ -22,6 +22,15 @@ Google references:
 | `newsletter_signup_completed` | A single-opt-in signup or Mailchimp confirmation reaches the welcome page | `lang`, `source` | **Yes** |
 | `resource_download` | A tracked printable, workbook, or e-book link is clicked | `lang`, `source`, `placement`, `resource_id` | Optional |
 | `contact_form_success` | The contact API accepts a message | `lang`, `source` | Optional |
+| `affiliate_click` | An Amazon affiliate link is clicked (any `<Materials>` box, the Advent shopping list) | `lang`, `source`, `placement`, `resource_id` | No |
+
+`affiliate_click` reuses the generic keys so the existing Data Layer Variables
+cover it: `resource_id` is the item (`origami-kit-for-kids`), `source` is the
+box's tracking group (`origami`; `materials` when the box has none;
+`advent-list` for the Advent landing), `placement` is where the box sits
+(`supplies`, `test`, `end`; empty when unset). GA4's `page_location` gives the
+page. It counts clicks only; orders are in Amazon's reports, split by tracking
+id when the box's group has one (`GROUP_TAGS` in `src/lib/affiliate.ts`).
 
 Newsletter `source` values currently include `header`, `home`, `article`,
 `floating`, `footer`, `mdx`, and `subscribe-page`. A confirmed Mailchimp link

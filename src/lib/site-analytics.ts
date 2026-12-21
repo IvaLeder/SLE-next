@@ -5,7 +5,8 @@ export type SiteEventName =
   | "newsletter_signup_error"
   | "newsletter_signup_submitted"
   | "newsletter_signup_completed"
-  | "resource_download";
+  | "resource_download"
+  | "affiliate_click";
 
 export interface SiteEventData {
   lang: "en" | "hr";

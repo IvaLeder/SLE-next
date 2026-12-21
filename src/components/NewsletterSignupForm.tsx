@@ -28,7 +28,7 @@ const COPY = {
     submitting: "Joining…",
     privacy: "We'll never share your email. See our",
     privacyLink: "Privacy Policy",
-    compactNote: "2–3 emails a month · No spam",
+    compactNote: "1–2 emails a month · No spam",
     notices: {
       already_subscribed: "You're already subscribed, you're all set!",
       confirmation_pending:

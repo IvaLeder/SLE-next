@@ -1,4 +1,4 @@
-import { affiliateSearchUrl, STOREFRONTS } from "@/lib/affiliate";
+import { affiliateItemId, affiliateSearchUrl, STOREFRONTS } from "@/lib/affiliate";
 import type { SeasonalLang } from "@/lib/seasonal";
 
 /**
@@ -107,6 +107,10 @@ export default function AdventShoppingList({ lang }: { lang: SeasonalLang }) {
                     href={affiliateSearchUrl("en", item.q)}
                     target="_blank"
                     rel="sponsored nofollow noopener noreferrer"
+                    data-analytics-event="affiliate_click"
+                    data-analytics-lang="en"
+                    data-analytics-source="advent-list"
+                    data-analytics-resource-id={affiliateItemId(item.name)}
                     className="font-medium text-gray-800 underline decoration-[#E9B949] underline-offset-2 hover:text-[#9F1F35]"
                   >
                     {item.name}

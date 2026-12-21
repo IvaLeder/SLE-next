@@ -6,6 +6,7 @@ import { trackSiteEvent, type SiteEventName } from "@/lib/site-analytics";
 const CLICK_EVENTS = new Set<SiteEventName>([
   "newsletter_cta_click",
   "resource_download",
+  "affiliate_click",
 ]);
 
 /**
