@@ -50,9 +50,10 @@ export const IS_AMAZON_ASSOCIATE = Object.values(STOREFRONTS).some((s) => s.tag 
  */
 export const GROUP_TAGS: Record<Lang, Record<string, string>> = {
   en: {
-    origami: "",
-    // "Doing this for a science fair?" boxes on experiment posts (Jan-Mar US fair season).
-    "science-fair": "",
+    // The six origami posts' boxes (created 2026-12-21).
+    origami: "sleorigami-20",
+    // "Doing this for a science fair?" boxes on experiment posts (Jan-Mar US fair season, created 2026-12-21).
+    "science-fair": "slesciencefair-20",
   },
   hr: {},
 };
