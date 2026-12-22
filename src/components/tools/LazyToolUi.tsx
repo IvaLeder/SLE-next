@@ -22,6 +22,7 @@ export const PatternMaker = dynamic(() => import("./PatternMaker"));
 export const ColorMixer = dynamic(() => import("./ColorMixer"));
 export const NumberSystems = dynamic(() => import("./NumberSystems"));
 export const WeightOnPlanets = dynamic(() => import("./WeightOnPlanets"));
+export const MoonPhase = dynamic(() => import("./MoonPhase"));
 export const PrimeExplorer = dynamic(() => import("./PrimeExplorer"));
 export const GuessMyNumber = dynamic(() => import("./GuessMyNumber"));
 export const TrussTester = dynamic(() => import("./TrussTester"));

@@ -367,6 +367,36 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       ],
     },
   },
+  "moon-phase": {
+    steps: {
+      en: [
+        "Look at the top card to see the Moon as it is right now, with the dates of the next full and new Moon.",
+        "Choose a day, a month and a year to see the Moon on your birthday or on any date from 1900 to 2100.",
+        "Compare the Moon on the same date 19, 38, 57 and 76 years later, and switch to the southern half of Earth to see the view flip.",
+      ],
+      hr: [
+        "Na gornjoj kartici pogledajte kako Mjesec izgleda upravo sada, uz datume sljedećeg punog Mjeseca i mlađaka.",
+        "Odaberite dan, mjesec i godinu da vidite Mjesec na svoj rođendan ili bilo koji datum od 1900. do 2100.",
+        "Usporedite Mjesec na isti datum 19, 38, 57 i 76 godina poslije i prebacite na južnu polutku da vidite zrcalni pogled.",
+      ],
+    },
+    learns: {
+      en: [
+        "The Moon moves through eight named phases in about 29.5 days, growing to full and then shrinking again.",
+        "Everyone on Earth sees the same phase at the same moment, but the southern half of the world sees it flipped.",
+        "Every 19 years the phases return to almost the same calendar dates, a pattern called the Metonic cycle.",
+      ],
+      hr: [
+        "Mjesec prolazi kroz osam imenovanih mijena za oko 29,5 dana: raste do punog Mjeseca pa ponovno opada.",
+        "Svi na Zemlji u istom trenutku vide istu mijenu, ali je s južne polutke vide zrcalno okrenutu.",
+        "Svakih 19 godina mijene se vraćaju na gotovo iste datume u kalendaru, što se zove Metonov ciklus.",
+      ],
+    },
+    note: {
+      en: "Dates are worked out for midday in world time (UTC), with the Moon's position good to about half an hour. On a day when the phase changes, your own sky may have shown the neighbouring phase. This is astronomy, not astrology: the Moon on your birthday says nothing about your personality.",
+      hr: "Datumi se računaju za podne po svjetskom vremenu (UTC), a položaj Mjeseca točan je na otprilike pola sata. Na dan kada se mijena mijenja, na vašem je nebu mogla biti susjedna mijena. Ovo je astronomija, a ne astrologija: Mjesec na vaš rođendan ne govori ništa o vašoj osobnosti.",
+    },
+  },
   "snowflake-maker": {
     steps: {
       en: [

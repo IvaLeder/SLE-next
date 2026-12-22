@@ -16,6 +16,7 @@ import Term from "./Term";
 import NextImage, { type ImageProps } from "next/image";
 import Lightbox from "./Lightbox";
 import Figure from "./Figure";
+import FigureGrid from "./FigureGrid";
 import FigurePair from "./FigurePair";
 import ArticleImage from "./ArticleImage";
 import { getImage } from "@/lib/assets";
@@ -36,6 +37,7 @@ import {
   ColorMixer,
   NumberSystems,
   WeightOnPlanets,
+  MoonPhase,
   PrimeExplorer,
   GuessMyNumber,
   TrussTester,
@@ -134,6 +136,7 @@ export function mdxComponents(lang: Lang = "en") {
     Figure: (props: React.ComponentProps<typeof Figure>) => (
       <Figure lang={lang} {...props} />
     ),
+    FigureGrid,
     FigurePair,
     ArticleImage: (props: React.ComponentProps<typeof ArticleImage>) => (
       <ArticleImage lang={lang} {...props} />
@@ -202,6 +205,11 @@ export function mdxComponents(lang: Lang = "en") {
     WeightOnPlanets: () => (
       <ToolEmbedAnalytics lang={lang} toolKey="weight-on-planets">
         <WeightOnPlanets lang={lang} />
+      </ToolEmbedAnalytics>
+    ),
+    MoonPhase: () => (
+      <ToolEmbedAnalytics lang={lang} toolKey="moon-phase">
+        <MoonPhase lang={lang} />
       </ToolEmbedAnalytics>
     ),
     SnowflakeMaker: () => (

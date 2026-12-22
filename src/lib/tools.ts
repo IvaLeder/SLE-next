@@ -506,6 +506,33 @@ const allTools: Tool[] = [
     },
   },
   {
+    key: "moon-phase",
+    slug: { en: "moon-phase-on-your-birthday", hr: "mjeseceva-mijena-na-rodendan" },
+    icon: "🌙",
+    title: {
+      en: "Moon phase on your birthday",
+      hr: "Mjesečeva mijena na vaš rođendan",
+    },
+    tagline: {
+      en: "See what the Moon looks like right now, then pick your birthday and find out which Moon was in the sky that day.",
+      hr: "Pogledajte kako Mjesec izgleda upravo sada, a zatim odaberite svoj rođendan i otkrijte kakav je Mjesec tog dana bio na nebu.",
+    },
+    description: {
+      en: "Free Moon phase tool for space explorers: see tonight's Moon and the next full Moon, then find the Moon phase on your birthday or any date from 1900 to 2100.",
+      hr: "Besplatan alat za ljubitelje svemira: pogledajte u kojoj je Mjesec fazi i kada će biti sljedeći puni Mjesec, pa otkrijte kako je Mjesec izgledao na vaš rođendan ili bilo koji datum.",
+    },
+    related: {
+      slug: {
+        en: "moon-phases-for-kids",
+        hr: "mjeseceve-mijene-za-djecu",
+      },
+      label: {
+        en: "Show the Moon phases with two different models",
+        hr: "Prikažite Mjesečeve mijene pomoću dva različita modela",
+      },
+    },
+  },
+  {
     key: "truss-tester",
     status: "draft",
     slug: { en: "shape-strength-tester", hr: "ispitivac-cvrstoce-oblika" },
@@ -594,7 +621,8 @@ const TOOL_RECOMMENDATIONS: Record<string, readonly string[]> = {
   "number-systems": ["multiplication-visualizer", "fraction-visualizer", "weight-on-planets"],
   "pattern-maker": ["multiplication-visualizer", "color-mixer", "activity-spinner"],
   "find-birthday-in-pi": ["fraction-visualizer", "tower-of-hanoi", "clock"],
-  "weight-on-planets": ["fraction-visualizer", "multiplication-visualizer", "find-birthday-in-pi"],
+  "weight-on-planets": ["moon-phase", "find-birthday-in-pi", "fraction-visualizer", "multiplication-visualizer"],
+  "moon-phase": ["weight-on-planets", "find-birthday-in-pi", "clock"],
   "clock": ["fraction-visualizer", "pattern-maker", "number-systems"],
   "morse-code": ["caesar-cipher", "name-in-binary", "activity-spinner"],
   "developmental-leaps": ["clock", "pattern-maker", "activity-spinner"],

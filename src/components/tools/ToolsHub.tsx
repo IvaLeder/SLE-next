@@ -89,7 +89,7 @@ const GROUPS: { key: GroupKey; toolKeys: readonly string[] }[] = [
   },
   {
     key: "science",
-    toolKeys: ["weight-on-planets", "color-mixer"],
+    toolKeys: ["weight-on-planets", "moon-phase", "color-mixer"],
   },
   {
     key: "codes",
