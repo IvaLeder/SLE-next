@@ -50,8 +50,32 @@ export default function MindsHub({ lang }: { lang: "en" | "hr" }) {
         <section className="mb-14">
           <h2 className="text-2xl md:text-3xl mb-6">{copy.pillarsHeading}</h2>
           <div className="grid gap-5 md:grid-cols-3">
-            {copy.pillars.map((pillar) =>
-              pillar.href ? (
+            {copy.pillars.map((pillar) => {
+              const guides = pillar.guides?.filter((guide) => getPostBySlug(lang, guide.slug));
+              if (guides?.length) {
+                return (
+                  <div
+                    key={pillar.id}
+                    className="flex flex-col rounded-2xl border border-(--me-border) bg-(--me-surface) p-6"
+                  >
+                    <h3 className="mb-2 text-xl">{pillar.title}</h3>
+                    <p className="mb-4 flex-1 leading-relaxed">{pillar.blurb}</p>
+                    <ul className="-mb-1.5">
+                      {guides.map((guide) => (
+                        <li key={guide.slug}>
+                          <Link
+                            href={`/${lang}/${guide.slug}`}
+                            className="block py-1.5 font-sans text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
+                          >
+                            {guide.label} →
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              }
+              return pillar.href ? (
                 <Link
                   key={pillar.id}
                   href={pillar.href}
@@ -63,8 +87,8 @@ export default function MindsHub({ lang }: { lang: "en" | "hr" }) {
                     {pillar.linkLabel} →
                   </span>
                 </Link>
-              ) : null,
-            )}
+              ) : null;
+            })}
           </div>
         </section>
 

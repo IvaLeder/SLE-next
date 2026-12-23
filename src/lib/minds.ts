@@ -50,9 +50,15 @@ export interface MindsPillar {
   id: string;
   title: string;
   blurb: string;
-  /** Root-relative link target; null = pillar has no content yet. */
+  /** Root-relative link target; null = no content yet, or see `guides`. */
   href: string | null;
   linkLabel?: string;
+  /**
+   * Articles listed inside the card, in reading order, instead of one link.
+   * Drafts are skipped, so an article can be added here before it is published
+   * and shows up on its own once `draft: true` comes off.
+   */
+  guides?: { label: string; slug: string }[];
 }
 
 export const mindsCopy: Record<
@@ -106,9 +112,13 @@ export const mindsCopy: Record<
         id: "learning",
         title: "Learning & study",
         blurb:
-          "Readiness, working memory, focus and practical ways to make learning feel more possible.",
-        href: "/en/back-to-school",
-        linkLabel: "Explore learning and school guides",
+          "Why rereading fools us, why little and often beats cramming, and practical ways to help learning actually stick.",
+        href: null,
+        guides: [
+          { label: "The illusion of learning", slug: "illusion-of-learning" },
+          { label: "Spaced practice for kids", slug: "spaced-practice-for-kids" },
+          { label: "15 retrieval practice activities", slug: "retrieval-practice-activities" },
+        ],
       },
     ],
     toolsHeading: "Tools for the journey",
@@ -142,7 +152,7 @@ export const mindsCopy: Record<
     featuredGuides: [
       { label: "Baby & toddler", slug: "developmental-leaps" },
       { label: "Parenting psychology", slug: "challenges-parent-temper-tantrum" },
-      { label: "Learning & study", slug: "improve-childs-working-memory" },
+      { label: "Learning & study", slug: "spaced-practice-for-kids" },
     ],
     allLink: "Browse every psychology guide",
   },
@@ -177,9 +187,13 @@ export const mindsCopy: Record<
         id: "learning",
         title: "Učenje i pamćenje",
         blurb:
-          "Spremnost, radno pamćenje, koncentracija i praktični načini da učenje postane lakše.",
-        href: "/hr/kako-poboljsati-radno-pamcenje-vaseg-djeteta",
-        linkLabel: "Istražite učenje i pamćenje",
+          "Zašto nas ponavljano čitanje vara, zašto malo, ali često pobjeđuje štrebanje i praktični načini da naučeno zaista ostane.",
+        href: null,
+        guides: [
+          { label: "Iluzija učenja", slug: "iluzija-ucenja" },
+          { label: "Raspoređeno učenje", slug: "rasporedeno-ucenje" },
+          { label: "Učenje prisjećanjem: 15 aktivnosti", slug: "ucenje-prisjecanjem" },
+        ],
       },
     ],
     toolsHeading: "Alati za put",
@@ -213,7 +227,7 @@ export const mindsCopy: Record<
     featuredGuides: [
       { label: "Bebe i mališani", slug: "skokovi-u-razvoju" },
       { label: "Psihologija roditeljstva", slug: "izazovi-roditeljstva-temper-tantrum" },
-      { label: "Učenje i pamćenje", slug: "kako-poboljsati-radno-pamcenje-vaseg-djeteta" },
+      { label: "Učenje i pamćenje", slug: "rasporedeno-ucenje" },
     ],
     allLink: "Pregledaj sve vodiče iz psihologije",
   },
